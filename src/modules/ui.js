@@ -34,6 +34,8 @@ export function renderApp() {
   const weekday = new Date().toLocaleDateString("en-US", {
     weekday: "long",
   });
+  const scheduleMonth = new Date().toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  const scheduleDay = new Date().getDate();
 
   app.innerHTML = `
     <div class="app-shell">
@@ -61,11 +63,11 @@ export function renderApp() {
         </form>
 
         <nav class="sidebar-nav">
-          <button class="nav-item active" type="button"><span class="nav-glyph"></span><span>Today</span></button>
-          <button class="nav-item" type="button"><span class="nav-glyph"></span><span>Upcoming</span></button>
-          <button class="nav-item" type="button"><span class="nav-glyph"></span><span>Sticky Notes</span></button>
-          <button class="nav-item" type="button"><span class="nav-glyph"></span><span>Archives</span></button>
-          <button class="nav-item" type="button"><span class="nav-glyph"></span><span>Team</span></button>
+          <button class="nav-item active" type="button"><span class="nav-glyph nav-glyph--today"></span><span>Today</span></button>
+          <button class="nav-item" type="button"><span class="nav-glyph nav-glyph--upcoming"></span><span>Upcoming</span></button>
+          <button class="nav-item" type="button"><span class="nav-glyph nav-glyph--sticky"></span><span>Sticky Notes</span></button>
+          <button class="nav-item" type="button"><span class="nav-glyph nav-glyph--archives"></span><span>Archives</span></button>
+          <button class="nav-item" type="button"><span class="nav-glyph nav-glyph--team"></span><span>Team</span></button>
         </nav>
 
         <div class="project-section">
@@ -137,10 +139,9 @@ export function renderApp() {
           </p>
           <label for="reflection-note">How do you feel today?</label>
           <div class="mood-row" aria-label="Mood options">
-            <button type="button">Sun</button>
-            <button type="button">Wave</button>
-            <button type="button">Leaf</button>
-            <button type="button">Star</button>
+            <button type="button">✨</button>
+            <button type="button">🌿</button>
+            <button type="button">💧</button>
           </div>
           <textarea id="reflection-note" placeholder="Jot down a thought..."></textarea>
         </article>
@@ -154,8 +155,16 @@ export function renderApp() {
         </article>
 
         <article class="schedule-card">
-          <div class="schedule-day">${weekday}</div>
-          <p>2 events today</p>
+          <div class="schedule-head">
+            <div class="schedule-date-block">
+              <span class="schedule-month">${scheduleMonth}</span>
+              <span class="schedule-num">${scheduleDay}</span>
+            </div>
+            <div class="schedule-info">
+              <div class="schedule-day">${weekday}</div>
+              <p>2 events today</p>
+            </div>
+          </div>
           <div class="event-pill">14:00 Workshop Sync</div>
           <div class="event-pill">16:30 Design Review</div>
         </article>
@@ -175,7 +184,9 @@ function renderProjects() {
   projectList.innerHTML = "";
   activeSpacesList.innerHTML = "";
 
-  state.projects.forEach((project) => {
+  const spaceCategories = ["BRAND STUDIO", "PERSONAL", "CREATIVE", "TEAM"];
+
+  state.projects.forEach((project, i) => {
     const projectButton = document.createElement("button");
     projectButton.classList.add("project-button");
 
@@ -188,7 +199,11 @@ function renderProjects() {
     }
 
     projectButton.textContent = project.name;
-    spaceButton.textContent = project.name;
+
+    const categoryLabel = document.createElement("span");
+    categoryLabel.classList.add("space-label");
+    categoryLabel.textContent = spaceCategories[i % spaceCategories.length];
+    spaceButton.append(categoryLabel, document.createTextNode(project.name));
 
     projectButton.addEventListener("click", () => {
       state.selectedProjectId = project.id;
@@ -246,8 +261,8 @@ function renderTodos() {
     dueDate.classList.add("due-date");
     dueDate.textContent = formatDueDate(todo.dueDate);
 
-    meta.append(statusDot, priority, dueDate);
-    todoItem.append(content, meta);
+    meta.append(priority, dueDate);
+    todoItem.append(statusDot, content, meta);
 
     todoList.appendChild(todoItem);
   });

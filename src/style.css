@@ -173,6 +173,12 @@ textarea {
   background: #f4e8da;
 }
 
+.nav-glyph--today   { background: #e8d3bc; border-color: #c8a882; border-radius: 6px; }
+.nav-glyph--upcoming { border-radius: 50%; }
+.nav-glyph--sticky  { border-radius: 2px; background: #eadfc9; }
+.nav-glyph--archives { background: #e4d0ba; border-radius: 3px; }
+.nav-glyph--team    { border-radius: 50%; background: #ddd0c0; }
+
 .project-section {
   border-top: 1px solid var(--line);
   padding-top: 14px;
@@ -235,6 +241,9 @@ textarea {
 .tab.active {
   color: var(--accent);
   font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 5px;
 }
 
 .topbar-actions {
@@ -392,10 +401,9 @@ textarea {
 
 .todo-item {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 0;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
   border-bottom: 1px dashed #e8dccd;
   opacity: 0;
   transform: translateY(8px);
@@ -405,6 +413,11 @@ textarea {
 
 .todo-item:last-child {
   border-bottom: none;
+}
+
+.todo-item-content {
+  flex: 1;
+  min-width: 0;
 }
 
 .todo-item-content h4 {
@@ -430,7 +443,13 @@ textarea {
   height: 20px;
   border-radius: 50%;
   border: 2px solid #d8cab8;
-  display: inline-block;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.status-dot:hover {
+  background: #f0e4d6;
 }
 
 .status-dot.high {
@@ -569,7 +588,7 @@ textarea {
 
 .mood-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-bottom: 10px;
 }
@@ -612,6 +631,17 @@ textarea {
   background: #f9f4ed;
   color: #7e6a58;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.space-label {
+  font-size: 0.59rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #b09a82;
+  font-weight: 600;
 }
 
 .space-item.active {
@@ -620,16 +650,46 @@ textarea {
   font-weight: 600;
 }
 
+.schedule-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.schedule-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 5px 10px 7px;
+  min-width: 46px;
+}
+
+.schedule-month {
+  font-size: 0.57rem;
+  letter-spacing: 0.12em;
+  opacity: 0.88;
+}
+
+.schedule-num {
+  font-family: "Newsreader", serif;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
 .schedule-day {
   font-family: "Newsreader", serif;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: #87684f;
 }
 
 .schedule-card p {
-  margin: 2px 0 12px;
+  margin: 1px 0 0;
   color: #af9d8d;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
 }
 
 .event-pill {
