@@ -1,0 +1,39 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Manrope:wght@400;500;600;700&display=swap");
+
+:root {
+  --page: #f6f1ea;
+  --card: #fbf7f1;
+  --line: #e4dacc;
+  --ink: #3f362f;
+  --muted: #958777;
+  --accent: #b88962;
+  --accent-soft: #ead9c4;
+  --good: #839979;
+  --high: #bf7d58;
+  --mid: #c89a62;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, #fff8ef 0%, transparent 42%),
+    radial-gradient(circle at 100% 100%, #efe4d4 0%, transparent 35%),
+    var(--page);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.hidden {
+  display: none;
+}

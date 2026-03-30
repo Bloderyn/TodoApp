@@ -1,5 +1,6 @@
 import { state } from "./state.js";
-import { createProject } from "./project.js";
+import { createTodo } from "./todo.js";
+import { bindSelectProjectEvents, bindTaskFormEvents } from "./interactions.js";
 
 function getSelectedProject() {
   return state.projects.find(
@@ -46,19 +47,17 @@ export function renderApp() {
           <p class="brand-meta">PERSONAL EDITION</p>
         </div>
 
-        <button class="new-project-button">+ New Task</button>
-
-        <form class="new-project-form hidden">
+        <form class="new-task-form">
           <input
             type="text"
-            name="projectName"
-            class="new-project-input"
-            placeholder="Project name"
+            name="taskTitle"
+            class="new-task-input"
+            placeholder="Task name"
             required
           />
           <div class="form-actions">
-            <button type="submit">Add</button>
-            <button type="button" class="cancel-project-button">Cancel</button>
+            <button type="submit">Add it</button>
+            <button type="button" class="cancel-task-button">Cancel</button>
           </div>
         </form>
 
@@ -174,7 +173,7 @@ export function renderApp() {
 
   renderProjects();
   renderTodos();
-  bindProjectFormEvents();
+  setupTaskForm();
 }
 
 function renderProjects() {
@@ -205,18 +204,43 @@ function renderProjects() {
     categoryLabel.textContent = spaceCategories[i % spaceCategories.length];
     spaceButton.append(categoryLabel, document.createTextNode(project.name));
 
-    projectButton.addEventListener("click", () => {
-      state.selectedProjectId = project.id;
-      renderApp();
-    });
-
-    spaceButton.addEventListener("click", () => {
-      state.selectedProjectId = project.id;
-      renderApp();
+    bindSelectProjectEvents({
+      projectButton,
+      spaceButton,
+      projectId: project.id,
+      onSelectProject: (projectId) => {
+        state.selectedProjectId = projectId;
+        renderApp();
+      },
     });
 
     projectList.appendChild(projectButton);
     activeSpacesList.appendChild(spaceButton);
+  });
+}
+
+function setupTaskForm() {
+  const newTaskForm = document.querySelector(".new-task-form");
+  const cancelTaskButton = document.querySelector(".cancel-task-button");
+
+  bindTaskFormEvents({
+    form: newTaskForm,
+    cancelButton: cancelTaskButton,
+    onSubmitTask: (taskTitle) => {
+      const selectedProject = getSelectedProject();
+
+      if (!selectedProject) return;
+
+      const newTask = createTodo({
+        title: taskTitle,
+        description: "",
+        dueDate: "",
+        priority: "medium",
+      });
+
+      selectedProject.todos.push(newTask);
+      renderApp();
+    },
   });
 }
 
@@ -268,35 +292,3 @@ function renderTodos() {
   });
 }
 
-function bindProjectFormEvents() {
-  const newProjectButton = document.querySelector(".new-project-button");
-  const newProjectForm = document.querySelector(".new-project-form");
-  const cancelProjectButton = document.querySelector(".cancel-project-button");
-
-  newProjectButton.addEventListener("click", () => {
-    newProjectForm.classList.remove("hidden");
-    newProjectButton.classList.add("hidden");
-  });
-
-  cancelProjectButton.addEventListener("click", () => {
-    newProjectForm.reset();
-    newProjectForm.classList.add("hidden");
-    newProjectButton.classList.remove("hidden");
-  });
-
-  newProjectForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const formData = new FormData(newProjectForm);
-    const projectName = formData.get("projectName").trim();
-
-    if (!projectName) return;
-
-    const newProject = createProject(projectName);
-
-    state.projects.push(newProject);
-    state.selectedProjectId = newProject.id;
-
-    renderApp();
-  });
-}

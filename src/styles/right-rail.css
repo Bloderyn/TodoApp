@@ -1,0 +1,173 @@
+.right-rail {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  animation: panel-in 0.62s 0.16s ease both;
+}
+
+.reflection-card,
+.spaces-card,
+.schedule-card {
+  background: color-mix(in srgb, var(--card) 86%, white 14%);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.reflection-card {
+  background: #efdfcd;
+}
+
+.reflection-card h3,
+.reflection-card p {
+  color: #8d6344;
+}
+
+.reflection-card p {
+  margin: 8px 0 14px;
+  font-family: "Newsreader", serif;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.reflection-card label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #b48a6b;
+}
+
+.reflection-card textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  resize: vertical;
+  min-height: 72px;
+}
+
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mood-row button {
+  border: 1px solid #dfc5ac;
+  background: #f6e9da;
+  color: #9b7356;
+  border-radius: 999px;
+  padding: 5px 0;
+  font-size: 0.72rem;
+}
+
+.spaces-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.spaces-head button {
+  border: none;
+  background: transparent;
+  color: #a88f7a;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.active-spaces-list {
+  display: grid;
+  gap: 8px;
+}
+
+.space-item {
+  border: none;
+  border-left: 4px solid #dfc9b0;
+  border-radius: 8px;
+  text-align: left;
+  padding: 8px 10px;
+  background: #f9f4ed;
+  color: #7e6a58;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.space-label {
+  font-size: 0.59rem;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #b09a82;
+  font-weight: 600;
+}
+
+.space-item.active {
+  border-left-color: var(--accent);
+  background: #f0e4d7;
+  font-weight: 600;
+}
+
+.schedule-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.schedule-date-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 5px 10px 7px;
+  min-width: 46px;
+}
+
+.schedule-month {
+  font-size: 0.57rem;
+  letter-spacing: 0.12em;
+  opacity: 0.88;
+}
+
+.schedule-num {
+  font-family: "Newsreader", serif;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.schedule-day {
+  font-family: "Newsreader", serif;
+  font-size: 1.1rem;
+  color: #87684f;
+}
+
+.schedule-card p {
+  margin: 1px 0 0;
+  color: #af9d8d;
+  font-size: 0.8rem;
+}
+
+.event-pill {
+  border-radius: 10px;
+  background: #f3ebe0;
+  border: 1px solid #e2d3c2;
+  padding: 8px 10px;
+  color: #7f6e60;
+  font-size: 0.84rem;
+}
+
+.event-pill + .event-pill {
+  margin-top: 8px;
+}
